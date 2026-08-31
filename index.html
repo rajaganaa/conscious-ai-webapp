@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conscious AI Browser</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.5/purify.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -95,9 +97,56 @@
     line-height: 1.7;
     font-size: 14px;
     color: #ddd;
-    white-space: pre-wrap;
   }
   .result-box.show { display: block; }
+  #resultText h1, #resultText h2, #resultText h3 {
+    color: #00d4ff;
+    margin: 18px 0 8px;
+    line-height: 1.4;
+  }
+  #resultText h1 { font-size: 1.3em; }
+  #resultText h2 { font-size: 1.15em; }
+  #resultText h3 { font-size: 1.05em; }
+  #resultText p { margin-bottom: 12px; }
+  #resultText strong { color: #7fe3ff; }
+  #resultText ul, #resultText ol { margin: 8px 0 12px 22px; }
+  #resultText li { margin-bottom: 6px; }
+  #resultText code {
+    background: rgba(0,212,255,0.1);
+    color: #7fe3ff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+  #resultText pre {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 8px;
+    padding: 12px;
+    overflow-x: auto;
+    margin-bottom: 12px;
+  }
+  #resultText pre code { background: none; padding: 0; }
+  #resultText table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 14px;
+    font-size: 0.9em;
+  }
+  #resultText th, #resultText td {
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  #resultText th { background: rgba(0,212,255,0.1); color: #00d4ff; }
+  #resultText hr { border: none; border-top: 1px solid rgba(0,212,255,0.2); margin: 16px 0; }
+  #resultText a { color: #00d4ff; }
+  #resultText blockquote {
+    border-left: 3px solid #00d4ff;
+    padding-left: 12px;
+    color: #aaa;
+    margin-bottom: 12px;
+  }
   .result-header {
     color: #00d4ff;
     font-size: 0.8em;
@@ -276,7 +325,7 @@ async function analyze() {
     if (!response.ok || !data.choices) {
       throw new Error(data?.error?.message || `Request failed (HTTP ${response.status})`);
     }
-    resultText.textContent = data.choices[0].message.content;
+    resultText.innerHTML = DOMPurify.sanitize(marked.parse(data.choices[0].message.content));
     result.classList.add('show');
     status.textContent = '✅ Done!';
   } catch(e) {
