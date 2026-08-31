@@ -193,7 +193,7 @@
     <div class="feature">
       <div class="icon">⚡</div>
       <h3>Lightning Fast</h3>
-      <p>Powered by Groq's ultra-fast LLaMA 3.3 70B</p>
+      <p>Powered by Groq's ultra-fast GPT-OSS 120B</p>
     </div>
     <div class="feature">
       <div class="icon">🔒</div>
@@ -261,11 +261,10 @@ async function analyze() {
     const response = await fetch('/api/chat', {
       method: 'POST',
       headers: {
-        'Authorization': 'Bearer GROQ_API_KEY_HERE',
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: 'openai/gpt-oss-120b',
         messages: [
           {role: 'system', content: 'You are Conscious AI, a helpful and intelligent assistant built into a custom browser. Be concise, clear, and helpful.'},
           {role: 'user', content: prompt}
@@ -274,6 +273,9 @@ async function analyze() {
       })
     });
     const data = await response.json();
+    if (!response.ok || !data.choices) {
+      throw new Error(data?.error?.message || `Request failed (HTTP ${response.status})`);
+    }
     resultText.textContent = data.choices[0].message.content;
     result.classList.add('show');
     status.textContent = '✅ Done!';
