@@ -49,4 +49,4 @@ The Groq API key lives only in Vercel's environment variables and is never expos
 Connected to Vercel — pushes to `main` deploy automatically. The `GROQ_API_KEY` environment variable must be set in the Vercel project settings for the API route to work.
 
 ## Author
-Rajaganapathy M — PG AI Student
+RajaGanapathy M — PG AI Student
